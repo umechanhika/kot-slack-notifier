@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "kot-slack-notifier",
+  "version": "1.0.0",
+  "description": "King of Time の出退勤打刻を Slack チャンネルへ通知する拡張機能",
+
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://slack.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.kingtime.jp/independent/recorder/personal/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "src/background.js"
+  },
+
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "kot-slack-notifier"
+  }
+}

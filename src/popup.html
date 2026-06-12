@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>kot-slack-notifier</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header" data-anim="0">
+    <div class="header-main">
+      <div class="header-text">
+        <p class="app-name">kot-slack-notifier</p>
+      </div>
+      <label class="toggle-label">
+        <input type="checkbox" id="notify-enabled" class="toggle-input">
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <ol class="steps" data-anim="1">
+
+    <!-- Step 1: User Token -->
+    <li class="step">
+      <div class="step-title">User Token</div>
+      <ol class="substeps">
+        <li><a href="https://api.slack.com/apps" target="_blank">api.slack.com/apps</a> で App を作成</li>
+        <li><code>OAuth &amp; Permissions</code> → <code>User Token Scopes</code> に <code>chat:write</code> を追加</li>
+        <li>ワークスペースにインストール</li>
+        <li><code>User OAuth Token (xoxp-)</code> をコピーして下の欄に貼り付け</li>
+      </ol>
+      <input
+        type="text"
+        id="user-token"
+        class="input"
+        placeholder="xoxp-..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </li>
+
+    <!-- Step 2: Channel ID -->
+    <li class="step">
+      <div class="step-title">投稿先チャンネルID</div>
+      <ol class="substeps">
+        <li>Slack でチャンネル名をクリック</li>
+        <li>チャンネル情報下部のチャンネルIDをコピー</li>
+      </ol>
+      <input
+        type="text"
+        id="channel"
+        class="input"
+        placeholder="C..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+    </li>
+
+    <!-- Step 3: Messages -->
+    <li class="step">
+      <div class="step-title">投稿文</div>
+      <p class="step-desc">入力した文章がそのまま投稿されます</p>
+      <div class="field-group">
+        <div class="field">
+          <label for="msg-clock-in" class="label">出勤</label>
+          <textarea
+            id="msg-clock-in"
+            class="textarea"
+            spellcheck="false"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="msg-clock-out" class="label">退勤</label>
+          <textarea
+            id="msg-clock-out"
+            class="textarea"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+
+  <div class="actions" data-anim="2">
+    <button id="btn-test" class="btn btn--primary">テスト送信</button>
+  </div>
+  <p class="test-note" data-anim="2">
+    投稿先チャンネルに「テスト投稿」と投稿します。<br>
+    投稿は後から削除できます。
+  </p>
+
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
